@@ -153,6 +153,20 @@ def techos(noche):
     o.append(f'<g transform="translate(300 212)">' + p("M0 0c-2 -14 4 -20 9 -22l-1 -9l5 4h6l5 -4l-1 10c2 6 -1 9 -3 11l3 10z", osc) + trazo("M2 -2c-14 2 -18 -8 -14 -16", osc, 3.6, 'class="cola"') + (c(11, -20, 1.4, AMARILLO) + c(18, -20, 1.4, AMARILLO) if noche else "") + "</g>")
     return "".join(o)
 
+def torres(noche):
+    """Las torres de oficinas al fondo: el software también es para empresas."""
+    a, o = random.Random(11), []
+    for x, y, w, tipo in ((636, 150, 58, 0), (706, 96, 66, 1), (786, 128, 52, 0), (852, 52, 70, 2), (936, 104, 60, 0), (1010, 70, 56, 1)):
+        cuerpo = ("#3A2B6E", "#33265F", "#443079")[tipo] if noche else ("#A9BCC8", "#9DB2C0", "#B5C5CF")[tipo]
+        if tipo == 1: o.append(p(f"M{x} {y}L{x+w} {y-22}V320H{x}Z", cuerpo))
+        else: o.append(r(x, y, w, 320-y, cuerpo))
+        if tipo == 2: o.append(trazo(f"M{x+w/2} {y}v-30", cuerpo, 4)); o.append(c(x+w/2, y-31, 3, MAGENTA, 'class="faro"'))
+        for fila in range(int((300-y)//15)):
+            for col in range(int((w-12)//11)):
+                prende = a.random() < (.42 if noche else .8)
+                if prende: o.append(r(x+8+col*11, y+12+fila*15, 6, 8, a.choice(["#FFD98A", "#FFE9BC", "#FFB86B"]) if noche else "#DCE8EE", 'opacity=".9"'))
+    return "".join(o)
+
 def cerros(noche):
     a = random.Random(7)
     lejos, cerca = ("#2A2058", "#1D1744") if noche else ("#C9CFCB", "#B4BDB7")
@@ -185,14 +199,15 @@ def mototaxi(noche):
 def escena(noche):
     cielo = [("0", "#12102E"), (".45", "#2E1D56"), (".8", "#7C2F62")] if noche else [("0", "#BFD0DA"), (".5", "#DCE3E4"), (".85", "#F3E6D3")]
     tinta, tenue = ("#FFFFFF", "#E8D9F2") if noche else ("#1D1A2E", "#3C3A52")
-    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d"><title id="t">Matías Flores, software para los negocios del barrio</title>',
-         f'<desc id="d">Una cuadra de Lima {"de noche, con los letreros encendidos" if noche else "de día"}: barbería Filo, restaurante Carta Viva, bodega Vuelto, veterinaria Huella, la canchita y la tienda de videojuegos Nivel. Pasa un mototaxi.</desc>',
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d"><title id="t">Matías Flores, software de todo tipo, de la bodega a la empresa</title>',
+         f'<desc id="d">Una cuadra de Lima con torres de oficinas al fondo, {"de noche, con los letreros encendidos" if noche else "de día"}: barbería Filo, restaurante Carta Viva, bodega Vuelto, veterinaria Huella, la canchita y la tienda de videojuegos Nivel. Pasa un mototaxi.</desc>',
          "<style>.moto{animation:pasa 19s linear infinite}@keyframes pasa{0%{transform:translateX(-260px)}100%{transform:translateX(1260px)}}"
          ".bote{animation:bote .62s cubic-bezier(.3,0,.6,1) infinite alternate-reverse}@keyframes bote{from{transform:translateY(0)}to{transform:translateY(-26px)}}"
          ".cola{transform-origin:2px -2px;animation:cola 2.6s ease-in-out infinite alternate}@keyframes cola{to{transform:rotate(16deg)}}"
          ".humo{animation:humo 2.8s ease-in-out infinite alternate}@keyframes humo{from{opacity:.3}to{opacity:.95}}"
          ".ropa{transform-box:fill-box;transform-origin:top;animation:ropa 3.2s ease-in-out infinite alternate}@keyframes ropa{from{transform:skewX(-5deg)}to{transform:skewX(6deg)}}"
          ".poste{animation:poste 1.6s linear infinite}@keyframes poste{to{transform:translateY(-24px)}}"
+         ".faro{animation:faro 1.8s ease-in-out infinite alternate}@keyframes faro{to{opacity:.15}}"
          ".luz{animation:luz .5s ease-out backwards}@keyframes luz{from{opacity:0}}"
          ".neon{animation:neon 1s linear backwards}@keyframes neon{0%{opacity:0}12%{opacity:1}20%{opacity:.1}38%{opacity:.1}44%{opacity:1}54%{opacity:.35}64%{opacity:1}}"
          "@media (prefers-reduced-motion:reduce){*{animation:none!important}.moto{transform:translateX(640px)}}</style><defs>",
@@ -201,7 +216,7 @@ def escena(noche):
          '<linearGradient id="foco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6CF" stop-opacity=".26"/><stop offset="1" stop-color="#FFF6CF" stop-opacity="0"/></linearGradient>',
          '<linearGradient id="faro"><stop offset="0" stop-color="#FFF6CF" stop-opacity=".7"/><stop offset="1" stop-color="#FFF6CF" stop-opacity="0"/></linearGradient>',
          f'<clipPath id="marco"><rect width="{W}" height="{H}" rx="18"/></clipPath><clipPath id="palo"><rect x="122" y="394" width="11" height="58" rx="5"/></clipPath></defs><g clip-path="url(#marco)">',
-         r(0, 0, W, H, "url(#cielo)"), cerros(noche), techos(noche)]
+         r(0, 0, W, H, "url(#cielo)"), torres(noche), cerros(noche), techos(noche)]
     s += [local(i, i*200, noche) for i in range(6)]
     # poste de barbero
     s.append('<g clip-path="url(#palo)">' + r(122, 394, 11, 58, "#FFFFFF") + '<g class="poste">' + "".join(p(f"M120 {390+k*12}l15 -9v6l-15 9z", MAGENTA if k % 2 else CELESTE) for k in range(9)) + "</g></g>" + r(120, 391, 15, 5, "#2B2238", 'rx="2"') + r(120, 450, 15, 5, "#2B2238", 'rx="2"'))
@@ -214,7 +229,7 @@ def escena(noche):
     s += [r(396, 200, 8, PISO-200, cable), r(376, 214, 48, 6, cable), r(376, 230, 48, 5, cable)]
     s.append(mototaxi(noche))
     s.append(p(texto("Matías Flores", 44, 104, 92, NEGRITA, esp=-2), tinta))
-    s.append(p(texto("Software para los negocios del barrio", 48, 156, 36, MEDIA), tenue))
+    s.append(p(texto("Software de todo tipo, de la bodega a la empresa", 48, 150, 27, MEDIA), tenue))
     s.append("</g></svg>")
     return "".join(s)
 
