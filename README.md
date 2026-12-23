@@ -1,7 +1,4 @@
-<a href="https://matiasflores-dev.vercel.app"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MatiasFloresDev/MatiasFloresDev/main/img/cuadra-dia.svg" />
-  <img src="https://raw.githubusercontent.com/MatiasFloresDev/MatiasFloresDev/main/img/cuadra-noche.svg" width="100%" alt="Matías Flores, software para los negocios del barrio. Una cuadra de Lima con seis locales: Filo, Carta Viva, Vuelto, Huella, Canchita y Nivel." />
-</picture></a>
+<a href="https://matiasflores-dev.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MatiasFloresDev/MatiasFloresDev/main/img/cuadra-dia.svg" /><img src="https://raw.githubusercontent.com/MatiasFloresDev/MatiasFloresDev/main/img/cuadra-noche.svg" width="100%" alt="Matías Flores, software para los negocios del barrio. Una cuadra de Lima con seis locales: Filo, Carta Viva, Vuelto, Huella, Canchita y Nivel." /></picture></a>
 
 Hola, soy Matías. Estudio Ingeniería de Sistemas de Información en la UPC (séptimo ciclo) y hago sistemas web para negocios pequeños de Lima. Busco prácticas preprofesionales en desarrollo de software, automatización o QA.
 
